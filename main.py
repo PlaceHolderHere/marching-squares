@@ -18,13 +18,19 @@ pygame.display.set_caption("Marching Squares")
 WIN = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
 # -- Functions --
+def update_grid_values(grid):
+        for row_index, row in enumerate(grid):
+                for col_index, col in enumerate(row):
+                        grid[row_index][col_index] = random.randint(0, 1)
+
 def draw_grid_points(grid):
         for row_index, row in enumerate(grid):
                 for col_index, col in enumerate(row):
-                        pygame.draw.circle(WIN, (200, 200, 200), (
+                        pygame.draw.circle(WIN, (col*255, col*255, col*255), (
                             col_index * CELL_SIZE_PX, row_index * CELL_SIZE_PX), 1)
 
 # Game Loop
+update_grid_values(grid_values)
 while running:
         for event in pygame.event.get():
                 if event.type == pygame.QUIT:
