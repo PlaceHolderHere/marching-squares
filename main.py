@@ -23,6 +23,34 @@ def update_grid_values(grid):
                 for col_index, col in enumerate(row):
                         grid[row_index][col_index] = random.randint(0, 1)
 
+# Returns which points in a grid exceed a certain value, represented in binary
+# Top Left = 1000; Bottom Right = 0001
+def get_active_points(grid, row_index, col_index, min_value):
+        if row_index >= len(grid) - 1:
+                return -1
+        if col_index >= len(grid[0]) - 1:
+                return -1
+
+        output = 0
+
+        # Top Left
+        if grid[row_index][col_index] >= min_value:
+                output += 8
+
+        # Bottom Left
+        if grid[row_index + 1][col_index] >= min_value:
+                output += 4
+
+        # Top Right
+        if grid[row_index][col_index + 1] >= min_value:
+                output += 2
+
+        # Bottom Right
+        if grid[row_index + 1][col_index + 1] >= min_value:
+                output += 1
+
+        return output
+
 def draw_grid_points(grid):
         for row_index, row in enumerate(grid):
                 for col_index, col in enumerate(row):
