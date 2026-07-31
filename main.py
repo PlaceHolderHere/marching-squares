@@ -7,6 +7,27 @@ SCREEN_HEIGHT = 800
 CELL_SIZE_PX = 10
 GRID_SIZE_X = SCREEN_WIDTH // CELL_SIZE_PX + 1
 GRID_SIZE_Y = SCREEN_HEIGHT // CELL_SIZE_PX + 1
+# Each Set represents the relative coordinates to the 2 end points of a line
+# Add REL_COORDINATES[i] to x/y
+RELATIVE_COORDINATES = {0: 0, 1: CELL_SIZE_PX // 2, 2: CELL_SIZE_PX}
+RELATIVE_LINE_COORDINATES = {
+        0: [],
+        1: [((1, 2), (2, 1))],
+        2: [((1, 0), (2, 1))],
+        3: [((1, 0), (1, 2))],
+        4: [((0, 1), (1, 2))],
+        5: [((0, 1), (2, 1))],
+        6: [((0, 1), (1, 2)), ((1, 0), (2, 1))],
+        7: [((0, 1), (1, 0))],
+        8: [((0, 1), (1, 0))],
+        9: [((0, 1), (1, 0)), ((1, 2), (2, 1))],
+        10: [((0, 1), (2, 1))],
+        11: [((0, 1), (1, 2))],
+        12: [((1, 0), (1, 2))],
+        13: [((1, 0), (2, 1))],
+        14: [((1, 2), (2, 1))],
+        15: []
+}
 
 # -- Global Variables --
 running = True
@@ -51,6 +72,19 @@ def get_active_points(grid, row_index, col_index, min_value):
 
         return output
 
+def draw_lines(cell_index, row_index, col_index):
+        for line in RELATIVE_LINE_COORDINATES[cell_index]:
+                pygame.draw.line(WIN, (255, 255, 255),
+                                 (col_index * CELL_SIZE_PX + RELATIVE_COORDINATES[line[0][0]], row_index * CELL_SIZE_PX + RELATIVE_COORDINATES[line[0][1]]),
+                                 (col_index * CELL_SIZE_PX + RELATIVE_COORDINATES[line[1][0]], row_index * CELL_SIZE_PX + RELATIVE_COORDINATES[line[1][1]]))
+
+
+def marching_squares_lines(grid):
+        for row_index in range(GRID_SIZE_Y - 1):
+                for col_index in range(GRID_SIZE_X - 1):
+                        cell_index = get_active_points(grid, row_index, col_index, 1)
+                        draw_lines(cell_index, row_index, col_index)
+
 def draw_grid_points(grid):
         for row_index, row in enumerate(grid):
                 for col_index, col in enumerate(row):
@@ -67,5 +101,6 @@ while running:
         WIN.fill((0, 0, 0))
 
         draw_grid_points(grid_values)
+        marching_squares_lines(grid_values)
 
         pygame.display.update()
